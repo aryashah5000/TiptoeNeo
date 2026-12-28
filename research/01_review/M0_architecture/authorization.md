@@ -32,3 +32,9 @@
 
 - Owner request in the Codex session on 2026-12-28 — “lets start issue #6 now”.
 - Scope covers [issue 6](https://github.com/aryashah5000/TiptoeNeo/issues/6), the R6 risk register, review, verdict and ticket completion on `m0`. The owner retains Git operations. Stop after R6 pending separate authorization.
+
+## Issue 7 · R7 and M0 closeout
+
+- Owner request in the Codex session on 2026-12-28 — “lets start issue #7 now”.
+- [Issue 7](https://github.com/aryashah5000/TiptoeNeo/issues/7) covers the R7 roadmap, seven-verdict review, M0 evidence, checks and ticket completion on `m0`.
+- Stop at M0 for owner review. Neither M1 nor M2 is authorized. The owner retains staging, commits, pushes and merge decisions.
