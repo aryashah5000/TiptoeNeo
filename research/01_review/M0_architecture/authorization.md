@@ -22,3 +22,8 @@
 
 - Owner request in the Codex session on 2026-12-28 — “lets start issue #4 now”.
 - Scope covers [issue 4](https://github.com/aryashah5000/TiptoeNeo/issues/4), R4 dependency review, evidence, checks and ticket completion on `m0`. The owner retains Git operations. Stop after R4 pending separate authorization.
+
+## Issue 5 · R5 only
+
+- Owner request in the Codex session on 2026-12-28 — “lets start issue #5 now”.
+- Scope covers [issue 5](https://github.com/aryashah5000/TiptoeNeo/issues/5), R5 cost modeling, evidence, review and ticket completion on `m0`. The owner retains Git operations. Stop after R5 pending separate authorization.
