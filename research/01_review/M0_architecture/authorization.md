@@ -1,6 +1,14 @@
-# M0 · Authorization for issue 1
+# M0 · Owner authorizations
+
+## Issue 1 · R1 only
 
 - Owner request, 2026-12-27 — “lets start issue 1” on branch `m0`.
 - Scope — [R1 literature review](https://github.com/aryashah5000/TiptoeNeo/issues/1), its evidence, checks and review.
 - Stop after R1. No other M0 substage, prototype implementation or benchmark run is authorized by this grant.
 - Per the owner's follow-up, leave the work uncommitted. The owner manages milestone branches, commits, pushes and the merge to main after milestone completion.
+
+## Issue 2 · R2 only
+
+- Owner request in this session, 2026-12-27 — “lets start issue #2 then. after then ill move to another agent session”.
+- Scope covers the [architecture audit](https://github.com/aryashah5000/TiptoeNeo/issues/2), evidence, review, checks and ticket completion on `m0`. The owner retains Git operations.
+- Stop after R2. R3, R6, dependency probes, implementation and benchmarks require separate authorization.
