@@ -17,3 +17,8 @@
 
 - Owner request in the Codex session on 2026-12-27 — “lets start issue #3. Follow the existing milestone workflow. Document findings in GitHub, check acceptance criteria and close the issue upon completion. Leave commits and pushes to me.”
 - Scope covers [issue 3](https://github.com/aryashah5000/TiptoeNeo/issues/3), the R3 evidence and verdict on `m0`, review and ticket completion. Stop after R3. Later stages require separate authorization.
+
+## Issue 4 · R4 only
+
+- Owner request in the Codex session on 2026-12-28 — “lets start issue #4 now”.
+- Scope covers [issue 4](https://github.com/aryashah5000/TiptoeNeo/issues/4), R4 dependency review, evidence, checks and ticket completion on `m0`. The owner retains Git operations. Stop after R4 pending separate authorization.
