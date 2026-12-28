@@ -12,3 +12,8 @@
 - Owner request in this session, 2026-12-27 — “lets start issue #2 then. after then ill move to another agent session”.
 - Scope covers the [architecture audit](https://github.com/aryashah5000/TiptoeNeo/issues/2), evidence, review, checks and ticket completion on `m0`. The owner retains Git operations.
 - Stop after R2. R3, R6, dependency probes, implementation and benchmarks require separate authorization.
+
+## Issue 3 · R3 only
+
+- Owner request in the Codex session on 2026-12-27 — “lets start issue #3. Follow the existing milestone workflow. Document findings in GitHub, check acceptance criteria and close the issue upon completion. Leave commits and pushes to me.”
+- Scope covers [issue 3](https://github.com/aryashah5000/TiptoeNeo/issues/3), the R3 evidence and verdict on `m0`, review and ticket completion. Stop after R3. Later stages require separate authorization.
