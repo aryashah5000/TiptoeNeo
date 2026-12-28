@@ -9,7 +9,7 @@ revision: 83c09629fd16a0813244887ce2564489b9d1f1d4
 
 ## Scope and revision
 
-[Issue 1](https://github.com/aryashah5000/TiptoeNeo/issues/1) asks for comparable evidence for the [benchmark plan](../../../../../docs/benchmark-plan.md). This review uses the [project vocabulary](../../../../../GLOSSARY.md) and [output policy](../../../../../docs/adr/0001-private-search-scope.md) at the revision above. Codex reviewed these sources on 2026-12-27 under the [R1 grant](../../authorization.md). **No system was built, benchmarked or independently reproduced.** Measurements below belong to the cited authors. SOURCE_VERIFIED covers what a document or pinned file says. Performance on our workload, equivalence of builds and security of the proposed system remain UNVERIFIED.
+[Issue 1](https://github.com/aryashah5000/TiptoeNeo/issues/1) asks for comparable evidence for the [benchmark plan](../../../../../docs/benchmark-plan.md). This review uses the [project vocabulary](../../../../../GLOSSARY.md) and [output policy](../../../../../docs/adr/0001-private-search-scope.md) at the revision above. Codex reviewed these sources on 2026-12-27 under the [R1 grant](../../authorization.md). **No system was built, benchmarked or independently reproduced.** Measurements below belong to the cited authors. SOURCE_VERIFIED applies only to behavior observed in pinned source code. Paper results are author-reported. Performance on our workload, equivalence of builds and security of the proposed system remain UNVERIFIED.
 
 ## Findings
 
@@ -21,6 +21,14 @@ revision: 83c09629fd16a0813244887ce2564489b9d1f1d4
 | How expensive is private selection? | SANNS and Panther on SIFT1M | Match metric, candidate scope, output, recall, network and preprocessing. Their client participates in secure computation. |
 | How much work moves to the client? | Pacmann, Amora and BiSON | Separate state held between searches, first download, post-query traffic, computation and online bytes. Identify who owns the corpus. |
 
+### Dataset sources
+
+| Dataset | Which results use it | What remains unverified |
+|---|---|---|
+| [English C4](https://www.tensorflow.org/datasets/catalog/c4) | [Tiptoe §8](https://pdos.csail.mit.edu/papers/tiptoe%3Asosp23.pdf) uses 364M web pages for text search costs. | Exact release and indexed page IDs. |
+| [MS MARCO document and passage collections](https://microsoft.github.io/msmarco/Datasets.html) | Tiptoe and Pacmann report document quality. Tiptoe++ samples passages. | Exact sample IDs, query order and judgments shared across runs. Document judgments cannot score passage IDs directly. |
+| [SIFT benchmark datasets](https://corpus-texmex.irisa.fr/) | SANNS, Panther, Amora and BiSON report SIFT1M results. Pacmann reports SIFT100M. | The catalog was inaccessible during review. The papers establish the workloads. File hashes, query subsets and reference IDs remain unverified. |
+
 ### Who learns what?
 
 Each row summarizes the authors’ model. Protocol messages received by a client can expose more than the displayed result. “Unknown” means the cited source does not establish a comparable quantity here. It never means zero.
@@ -30,9 +38,9 @@ Each row summarizes the authors’ model. Protocol messages received by a client
 | [Tiptoe §§2, 6, 8](https://pdos.csail.mit.edu/papers/tiptoe%3Asosp23.pdf) | One logical service. Query privacy against servers acting together, even if they deviate. Result integrity and availability excluded. Client recovers cluster scores and a URL chunk. | Text model and centroids downloaded once. Prepare a fresh token per query, embed, route, decrypt scores, rank and retrieve URLs. Exact idle memory unknown. |
 | [Tiptoe++ §§3–4](https://65610.csail.mit.edu/2025/reports/tiptoe.pdf) | Retains Tiptoe’s query-private service model. Client ranks scores in a cluster or a wider bin. Independent proof for the modified system unverified. | Learned router and initial hint, then offline hint exchange before each query. Decrypt and sort locally. Total retained bytes including router unknown. |
 | [Pacmann §§2, 5 and Table 1](https://proceedings.iclr.cc/paper_files/paper/2025/file/391d50b3fe1c59b3e2b8b644e0c8fe81-Paper-Conference.pdf) | Single semi-honest server, query privacy on a public graph. Client receives visited vectors and neighbor lists. | Stream index to initialize per-client PIR hints. Traverse graph, score locally and update client state after each query. See storage below. |
-| [SANNS §§1, 4–5](https://arxiv.org/pdf/1904.02033) | Semi-honest two-party computation between querying client and database server. Client receives approximate neighbor IDs. | Clustered variant preprocesses Floram per client. Per query the client participates in OT, distance, selection and retrieval. Retained bytes unknown. |
+| [SANNS §§1, 4–5](https://arxiv.org/pdf/1904.02033v5) | Semi-honest two-party computation between querying client and database server. Client receives approximate neighbor IDs. | Clustered variant preprocesses Floram per client. Per query the client participates in OT, distance, selection and retrieval. Retained bytes unknown. |
 | [Panther §§4–5, 8](https://opencryptology.org/2024/1774/text) | One client and one server, static semi-honest corruption of either. Client receives selected IDs. | Client takes part in encrypted distance computation, private retrieval and selection. Comparable enrollment bytes, CPU split and retained bytes unknown. |
-| [Amora §§3–5, 7](https://arxiv.org/pdf/2610.21174) | One semi-honest server with public data. Client sees partition distances and neighbor information. | Retain PIR hints and routing information. Client maintains candidate heap, retrieves groups and prunes locally. |
+| [Amora §§3–5, 7](https://arxiv.org/pdf/2610.21174v1) | One semi-honest server with public data. Client sees partition distances and neighbor information. | Retain PIR hints and routing information. Client maintains candidate heap, retrieves groups and prunes locally. |
 | [BiSON, threat model and Tables III, VI–VII](https://opencryptology.org/2026/1343/text) | Semi-honest server stores a client-owned encrypted corpus. Client has access to its graph and documents. Different data ownership from the public-index task. | Build and upload encrypted data, retain compressed embeddings and ORAM state. Client traverses, reranks and performs eviction. Setup traffic unknown here. |
 
 ### Text retrieval and the cost of setup
@@ -43,7 +51,14 @@ Each row summarizes the authors’ model. Protocol messages received by a client
 
 #### Tiptoe++ metric discrepancy
 
-The report describes a query-level hit and reports 52.8% “Recall@10” and 55.3% MRR@10 for C6 across 100 queries. For the same relevance judgments and queries, each reciprocal rank is at most the hit indicator. The reported means violate that inequality. A single unweighted set of 100 binary outcomes would also move in whole percentage points.
+[Tiptoe++ Table 1](https://65610.csail.mit.edu/2025/reports/tiptoe.pdf) holds graph partitioning and learned routing fixed across these two configurations on the reported 100-query evaluation.
+
+| Candidate scope | Reported “Recall@10” | Reported MRR@10 |
+|---|---:|---:|
+| C5, single cluster | 49.7% | 51.4% |
+| C6, wider bin | 52.8% | 55.3% |
+
+C5 is the closer comparison for a single partition. The increase from C5 to C6 measures the effect of expanding the candidate pool in the authors’ experiment. Both rows conflict with the paper’s description of recall as a query-level hit. For the same relevance judgments and queries, each reciprocal rank is at most the hit indicator. The reported means violate that inequality. A single unweighted set of 100 binary outcomes would also move in whole percentage points.
 
 The [published evaluator](https://github.com/DeweiFeng/6.5610-project/blob/acbaa5d00391949da2d0efab357a8bb72c145ff6/evaluate.py#L15-L44) instead divides the overlap of two sets of ten cluster/position pairs by ten and assigns reciprocal rank using only the first reference pair. For example, returning the first reference item at rank one and nine unrelated items yields overlap 0.1, a hit of 1 and reciprocal rank 1. This explains how an inversion is possible. It does not establish which code or reference file produced Table 1.
 
@@ -64,9 +79,9 @@ These rows share a dataset name and scale. No row is a controlled rerun against 
 
 | Source and setting | Reported workload and cost | Quality definition and limitation |
 |---|---|---|
-| [SANNS preprint §5, Table 1](https://arxiv.org/pdf/1904.02033), single-thread clustered, 128 dimensions | Per-client preprocessing 484 MB. Per-query OT phase 156 MB. Separate query total 1.77 GB and 8.06 s fast / 59.7 s slow. | Mean fraction of true top ten returned, at least 0.90. Preserve OT as its own cost. No matched web-search workload. |
+| [SANNS preprint §5, Table 1](https://arxiv.org/pdf/1904.02033v5), single-thread clustered, 128 dimensions | Per-client preprocessing 484 MB. Per-query OT phase 156 MB. Separate query total 1.77 GB and 8.06 s fast / 59.7 s slow. | Mean fraction of true top ten returned, at least 0.90. Preserve OT as its own cost. No matched web-search workload. |
 | [Panther §8, Tables 9–10](https://opencryptology.org/2024/1774/text), 128 dimensions | 92.9 MB, 1.49 s LAN / 9.32 s WAN. WAN uses 320 Mbps and 74 ms RTT. | Top-ten accuracy 88.85% on SIFT1M. Authors use different plaintext clustering and estimate SANNS time from traffic. Use SANNS’s own measurements for its timings. |
-| [Amora §7, Table 2](https://arxiv.org/pdf/2610.21174), 50 ms RTT model | 92.79 MB setup traffic and reported storage, 0.75 MB per query in five rounds, 0.289 s. | Recall@10 0.921 ± 0.005, ten runs. Latency includes modeled round delays. Its Pacmann comparison includes amortization in bytes. |
+| [Amora §7, Table 2](https://arxiv.org/pdf/2610.21174v1), 50 ms RTT model | 92.79 MB setup traffic and reported storage, 0.75 MB per query in five rounds, 0.289 s. | Recall@10 0.921 ± 0.005, ten runs. Latency includes modeled round delays. Its Pacmann comparison includes amortization in bytes. |
 | [BiSON Tables III, VI and VII](https://opencryptology.org/2026/1343/text), in-memory LAN, 10 Gbps, 0.3 ms RTT | Client storage 46 MB. Four search round trips. Response window 0.11 MB and 6 ms, full operation 1.41 MB and 9 ms. | LAN ANN Recall@10 90.24%. Count eviction in total cost. The data owner is the client. |
 
 ### Conditions that limit comparison
@@ -86,6 +101,8 @@ The following settings come from the experimental sections linked above. Compara
 SIFT1M here denotes one million 128-dimensional descriptors. SANNS and BiSON count true neighbors among ten results. Panther reports top-ten accuracy and Amora reports Recall@10. Their exact reference IDs, tie rules and scoring equivalence to the project’s ten-item denominator remain unverified. Preserve those labels pending a common oracle.
 
 ## Reproduction and source revisions
+
+The ePrint text links can change. The version histories at review time listed [Pacmann](https://opencryptology.org/2024/1600) dated 2026-11-14, [Panther](https://opencryptology.org/2024/1774) dated 2026-04-28 and [BiSON](https://opencryptology.org/2026/1343) dated 2026-11-13. Use those dates when checking tables against later revisions.
 
 These are inspection anchors, not assertions that the papers used these commits. The links pin available code. No external implementation was run. Check all revisions again before reproduction.
 
