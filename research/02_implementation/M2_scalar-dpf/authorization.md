@@ -1,0 +1,5 @@
+# M2 authorization
+
+- On 2026-12-29 the owner requested independent M1 and M2 starts in the Codex conversation for this workspace.
+- The M2 grant covers [issue 14](https://github.com/aryashah5000/TiptoeNeo/issues/14), isolated dependency builds, smoke checks, evidence and GitHub reporting. Close the ticket upon completion.
+- Stop after this ticket for owner review. No later tickets, paid infrastructure, release, staging, commits or pushes.
