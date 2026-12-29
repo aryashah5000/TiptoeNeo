@@ -52,7 +52,7 @@ Start with one million MS MARCO passages, 384-dimensional all-MiniLM-L6-v2 embed
 
 The [published Tiptoe++ source](https://github.com/DeweiFeng/6.5610-project) is available. Pin it independently during reproduction. Record the revision, passage and query IDs, embedding model revision, normalization, partition assignments and seeds. Identify any missing original artifacts. Distinguish a matched configuration from an exact reproduction. Label single-cluster and wider bin ranking separately.
 
-Use [ANN Recall@10](../GLOSSARY.md#language) as the primary metric. With relevance judgments, report Hit Rate@10, MRR@10 and NDCG@10, plus MRR@100 for the legacy comparison. Map the report’s “Recall@10” to Hit Rate@10. Record how passage sampling affects the number of queries with relevant items.
+Use [ANN Recall@10](../GLOSSARY.md#language) as the primary metric. With relevance judgments, report Hit Rate@10, MRR@10 and NDCG@10, plus MRR@100 for the legacy comparison. Keep the published Tiptoe++ “Recall@10” under its original label pending reproduction. The [R1 evidence](../research/01_review/M0_architecture/01_literature-review/output/literature.md#tiptoe-metric-discrepancy) documents a conflict between the paper and evaluator. Record how passage sampling affects the number of queries with relevant items.
 
 Use 100 queries for smoke tests, 1,000 for preliminary evaluation and all eligible held-out queries for the main run, targeting at least 5,000. Save query selections, report confidence intervals and justify any smaller end-to-end sample. Keep the paper's 100-query comparison separate.
 
