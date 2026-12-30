@@ -1,0 +1,5 @@
+# Synthetic public test inputs only. Each participant supplies one signed value.
+left = sint.get_input_from(0)
+right = sint.get_input_from(1)
+print_ln('M2 sum=%s lt=%s gt=%s', (left + right).reveal(),
+         (left < right).reveal(), (left > right).reveal())

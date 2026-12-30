@@ -1,0 +1,30 @@
+macOS ARM64
+[==========] 12059 tests from 32 test suites ran. (3681 ms total)
+[  PASSED  ] 12059 tests.
+reject-0
+Trying to run 32-bit computation
+The virtual machine is not compiled for 32-bit computation.
+reject-1
+Trying to run 32-bit computation
+The virtual machine is not compiled for 32-bit computation.
+smoke-0
+Trying to run 64-bit computation
+M2 sum=3 lt=1 gt=0
+smoke-0
+Trying to run 32-bit computation
+M2 sum=3 lt=1 gt=0
+Linux ARM64
+[==========] 12059 tests from 32 test suites ran. (1395 ms total)
+[  PASSED  ] 12059 tests.
+reject-0
+Trying to run 32-bit computation
+The virtual machine is not compiled for 32-bit computation.
+reject-1
+Trying to run 32-bit computation
+The virtual machine is not compiled for 32-bit computation.
+smoke-0
+Trying to run 64-bit computation
+M2 sum=3 lt=1 gt=0
+smoke-0
+Trying to run 32-bit computation
+M2 sum=3 lt=1 gt=0
