@@ -1,0 +1,21 @@
+native
+bits=64 C=3 party=0 samples=960 min_bytes=74 max_bytes=84 varying_cases=15/15 flag=#26
+bits=64 C=3 party=1 samples=960 min_bytes=76 max_bytes=86 varying_cases=15/15 flag=#26
+bits=64 C=4 party=0 samples=1280 min_bytes=74 max_bytes=84 varying_cases=20/20 flag=#26
+bits=64 C=4 party=1 samples=1280 min_bytes=75 max_bytes=86 varying_cases=20/20 flag=#26
+bits=32 C=3 party=0 samples=960 min_bytes=60 max_bytes=64 varying_cases=15/15 flag=#26
+bits=32 C=3 party=1 samples=960 min_bytes=62 max_bytes=66 varying_cases=15/15 flag=#26
+bits=32 C=4 party=0 samples=1280 min_bytes=59 max_bytes=64 varying_cases=20/20 flag=#26
+bits=32 C=4 party=1 samples=1280 min_bytes=61 max_bytes=66 varying_cases=20/20 flag=#26
+[  PASSED  ] 4 tests.
+
+linux
+bits=64 C=3 party=0 samples=960 min_bytes=74 max_bytes=84 varying_cases=15/15 flag=#26
+bits=64 C=3 party=1 samples=960 min_bytes=75 max_bytes=86 varying_cases=15/15 flag=#26
+bits=64 C=4 party=0 samples=1280 min_bytes=73 max_bytes=84 varying_cases=20/20 flag=#26
+bits=64 C=4 party=1 samples=1280 min_bytes=76 max_bytes=86 varying_cases=20/20 flag=#26
+bits=32 C=3 party=0 samples=960 min_bytes=60 max_bytes=64 varying_cases=15/15 flag=#26
+bits=32 C=3 party=1 samples=960 min_bytes=62 max_bytes=66 varying_cases=15/15 flag=#26
+bits=32 C=4 party=0 samples=1280 min_bytes=60 max_bytes=64 varying_cases=20/20 flag=#26
+bits=32 C=4 party=1 samples=1280 min_bytes=62 max_bytes=66 varying_cases=20/20 flag=#26
+[  PASSED  ] 4 tests.

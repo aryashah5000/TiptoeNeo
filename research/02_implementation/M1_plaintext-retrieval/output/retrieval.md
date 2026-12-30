@@ -1,11 +1,11 @@
 ---
 type: evidence
 stage: M1
-issue: 8
+issues: [8, 9]
 date: 2026-12-29
 revision: d52511725b4e06d240452346eef5ebebe1658f09
 ---
-# M1 · Exact retrieval oracle
+# M1 · Exact retrieval oracle and offline snapshots
 
 ## Scope and revision
 
@@ -21,6 +21,13 @@ Codex worked on [issue 8](https://github.com/aryashah5000/TiptoeNeo/issues/8) un
 
 See the [experiment record](../../../experiments/m1-exact-smoke/CONTEXT.md) for source hashes, environment, root commands and results. The [runner instructions](../../../../private-vector-search/retrieval/README.md) pin all-MiniLM-L6-v2 revision `1110a243fdf4706b3f48f1d95db1a4f5529b4d41`, preprocessing, selection and tie rules. The local manifest, texts, embeddings and rankings stay outside version control.
 
+## Versioned METIS snapshots
+
+Codex implemented [issue 9](https://github.com/aryashah5000/TiptoeNeo/issues/9) under the [continued grant](../authorization.md#issue-9) at base `a30a5477c1f49e14f4d17f68aa6dbb619706ba2a` plus the accompanying [offline builder](../../../../private-vector-search/retrieval/build_snapshot.py). The revision in the header identifies the earlier oracle replay.
+
+- **EXPERIMENTALLY_VERIFIED** · The [snapshot experiment](../../../experiments/m1-metis-snapshot/CONTEXT.md) rebuilt the full layout four times. Each of the million dense unsigned IDs occupies exactly one valid slot. The 1,000 partitions hold 969 to 1,030 real items each, with 30,000 padded slots total. All layout digests agreed.
+- **EXPERIMENTALLY_VERIFIED** · The [publication checks](../../../../private-vector-search/retrieval/test_snapshot.py) reject low occupancy, duplicate IDs, replica changes and invalid bindings. Only public dimensions, numerical and schema fields, the independent layout version and an absent router marker reach the offline client file. Private counts and digests remain server-side.
+
 ## Limitations and next decision
 
-The oracle smoke test measures agreement, independent of retrieval quality. No held-out queries were evaluated. [Claim C2](../../../../docs/research-claims.md) remains unverified pending separate authorized work on layout, routing, quantization and the held-out quality gate.
+The oracle smoke test measures agreement, independent of retrieval quality. No held-out queries were evaluated. [Claim C2](../../../../docs/research-claims.md) remains unverified pending separate authorized work on the single-partition retrieval ceiling, routing, quantization and the held-out quality gate.

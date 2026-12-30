@@ -2,4 +2,7 @@
 # Experiments
 
 - [m1-exact-smoke · Do exhaustive and FAISS rankings agree?](m1-exact-smoke/CONTEXT.md) (complete)
+- [m1-metis-initial · Initial replica comparison](m1-metis-initial/CONTEXT.md) (historical)
+- [m1-metis-snapshot · Can two builds reproduce every real slot?](m1-metis-snapshot/CONTEXT.md) (complete)
 - [m2-build-smoke · Do the pinned CPU dependencies build and run?](m2-build-smoke/CONTEXT.md) (complete)
+- [m2-scalar-pairs · Do parsed scalar keys reconstruct the same point through both APIs?](m2-scalar-pairs/CONTEXT.md) (complete)

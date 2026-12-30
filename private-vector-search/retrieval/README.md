@@ -53,3 +53,44 @@ inner products against FAISS IndexFlatIP one query at a time. Rank by
 descending float32 score, then ascending global ID for equal scores.
 Expand the FAISS candidate count until every cutoff tie is included.
 Any ordered ID mismatch fails, including a reversal from rounding.
+
+## Offline METIS test snapshot
+
+From the repository root, with the same environment and completed #8 cache,
+install the updated requirements and choose a new destination and an unused
+public version of the form `offline-N`. Assign that version independently of
+the data. Keep the version paired with its trusted server record.
+
+```sh
+python -m pip install -r private-vector-search/retrieval/requirements.txt
+python -m unittest discover -s private-vector-search/retrieval -p test_snapshot.py
+python private-vector-search/retrieval/build_snapshot.py /private/tmp/m1-data /private/tmp/m1-snapshot-2 offline-2
+```
+
+[The builder](build_snapshot.py) checks both the #8 manifest and the raw
+passage array against their recorded hashes. Keep the manifest on the
+server to resolve dense IDs to external IDs. Each independent build reads
+the same ascending dense IDs, L2-normalizes as in the oracle and constructs
+an approximate cosine graph. FAISS IndexIVFFlat searches for 17 hits and
+keeps the first 16 non-self hits in FAISS order. The graph uses the simple
+undirected union, with self-loops removed and neighbors sorted by ID.
+METIS partitions the unweighted graph into 1,000 parts. See the
+[run record](../../research/experiments/m1-metis-snapshot/CONTEXT.md)
+for the frozen settings. Repeatability is tested on the pinned CPU stack.
+
+Each replica contains little-endian int16 coordinates rounded to nearest
+even at scale 16384, little-endian uint32 dense IDs, a NumPy boolean per
+slot and the source manifest hash. A row contains ascending real IDs then
+zero-filled padding to the largest occupancy. ID zero is real. Always
+use the validity mask, as in `Layout.real_items`, to exclude padded slots.
+The digest binds the schema, dataset, shape, scale, public k limit and
+typed array bytes. Verify both replicas with [publish](snapshot.py)
+against the expected digest and public version from the trusted offline
+record before use. Failed builds can leave private files for diagnosis.
+Use a fresh directory for a retry.
+
+Only `client.json` is client-facing. It is produced after checking both
+replicas and comparing slot order. Keep `server.json`, both replicas and
+the #8 files private. The public layout version is the snapshot identity
+for this offline test. The router is absent. This exercise does not
+authenticate metadata, implement live updates or authorize serving.
