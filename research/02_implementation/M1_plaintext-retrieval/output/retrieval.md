@@ -1,7 +1,7 @@
 ---
 type: evidence
 stage: M1
-issues: [8, 9]
+issues: [8, 9, 10]
 date: 2026-12-29
 revision: d52511725b4e06d240452346eef5ebebe1658f09
 ---
@@ -28,6 +28,13 @@ Codex implemented [issue 9](https://github.com/aryashah5000/TiptoeNeo/issues/9) 
 - **EXPERIMENTALLY_VERIFIED** · The [snapshot experiment](../../../experiments/m1-metis-snapshot/CONTEXT.md) rebuilt the full layout four times. Each of the million dense unsigned IDs occupies exactly one valid slot. The 1,000 partitions hold 969 to 1,030 real items each, with 30,000 padded slots total. All layout digests agreed.
 - **EXPERIMENTALLY_VERIFIED** · The [publication checks](../../../../private-vector-search/retrieval/test_snapshot.py) reject low occupancy, duplicate IDs, replica changes and invalid bindings. Only public dimensions, numerical and schema fields, the independent layout version and an absent router marker reach the offline client file. Private counts and digests remain server-side.
 
+## Single-partition ceiling
+
+Under the [issue 10 grant](../authorization.md#issue-10), Codex measured 1,000 validation queries at base `f0c826757d9c6db5f33feda99f0ee0fce9ad7268` plus the [evaluation code](../../../../private-vector-search/retrieval/ceiling.py).
+
+- **EXPERIMENTALLY_VERIFIED** · Mean maximum ANN Recall@10 was 69.19%, 66.37% and 63.78% for 500, 1,000 and 2,000 partitions respectively. The [experiment](../../../experiments/m1-ceiling/CONTEXT.md) reports all six cutoffs, intervals, query-level files and separate relevance metrics. Local search attained each predicted maximum.
+- **EXPERIMENTALLY_VERIFIED** · [Strict rank agreement failed](../../../experiments/m1-ceiling-strict/CONTEXT.md) on validation. Three adjacent swaps left every evaluated top-k set unchanged. With 1,000 partitions, 51 of 1,000 queries had a judged hit at ten. Only 73 queries retained any positive in the corpus.
+
 ## Limitations and next decision
 
-The oracle smoke test measures agreement, independent of retrieval quality. No held-out queries were evaluated. [Claim C2](../../../../docs/research-claims.md) remains unverified pending separate authorized work on the single-partition retrieval ceiling, routing, quantization and the held-out quality gate.
+The oracle smoke test measures agreement, independent of retrieval quality. No held-out queries were evaluated. [Claim C2](../../../../docs/research-claims.md) remains unverified pending separate authorized work on routing, quantization and the held-out quality gate.

@@ -9,4 +9,6 @@ fail: M1 still requires routing, quantization comparisons and held-out quality c
 
 **Issue 9 passes.** Codex reviewed the [snapshot evidence](retrieval.md#versioned-metis-snapshots) on 2026-12-29 (New York) at base `a30a5477c1f49e14f4d17f68aa6dbb619706ba2a` with the local builder. Both final million-passage replicas agree. All 1,000 partitions exceed the public limit of 100. The [test and build record](../../../experiments/m1-metis-snapshot/CONTEXT.md) covers invalid snapshots, padding and client metadata.
 
+**Issue 10 passes.** Codex reviewed [the ceiling](retrieval.md#single-partition-ceiling) on 2026-12-29 (New York) at base `f0c826757d9c6db5f33feda99f0ee0fce9ad7268` with the local evaluator. Hand-counted split and tie tests passed. The [validation record](../../../experiments/m1-ceiling/CONTEXT.md) preserves query-level results, all six cutoffs at three partition counts and separate judged hit rates. Three rank swaps between implementations leave all measured prefix sets unchanged.
+
 The selected offline layout passes occupancy. No held-out quality checks have run. M6 remains blocked.

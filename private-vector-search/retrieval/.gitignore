@@ -1,2 +1,5 @@
 __pycache__/
 .venv/
+
+# Local validation results include query IDs and derived embeddings.
+/local-results/
