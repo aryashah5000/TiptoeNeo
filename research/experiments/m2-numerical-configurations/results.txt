@@ -1,0 +1,46 @@
+native
+Trying to run 64-bit computation
+numeric diff=9223372036854775807 lt=0 gt=1
+numeric diff=-9223372036854775807 lt=1 gt=0
+numeric diff=0 lt=0 gt=0
+numeric diff=8591507528 lt=0 gt=1
+numeric diff=-8591507528 lt=1 gt=0
+numeric diff=8592556232 lt=0 gt=1
+numeric diff=-8592556232 lt=1 gt=0
+ring=64 input=63 difference=64
+d=128 score=4295753764 difference=8591507528
+d=384 score=4296278116 difference=8592556232
+Trying to run 32-bit computation
+numeric diff=2147483647 lt=0 gt=1
+numeric diff=-2147483647 lt=1 gt=0
+numeric diff=0 lt=0 gt=0
+numeric diff=537264200 lt=0 gt=1
+numeric diff=-537264200 lt=1 gt=0
+numeric diff=537526472 lt=0 gt=1
+numeric diff=-537526472 lt=1 gt=0
+ring=32 input=31 difference=32
+d=128 score=268632100 difference=537264200
+d=384 score=268763236 difference=537526472
+linux
+Trying to run 64-bit computation
+numeric diff=9223372036854775807 lt=0 gt=1
+numeric diff=-9223372036854775807 lt=1 gt=0
+numeric diff=0 lt=0 gt=0
+numeric diff=8591507528 lt=0 gt=1
+numeric diff=-8591507528 lt=1 gt=0
+numeric diff=8592556232 lt=0 gt=1
+numeric diff=-8592556232 lt=1 gt=0
+ring=64 input=63 difference=64
+d=128 score=4295753764 difference=8591507528
+d=384 score=4296278116 difference=8592556232
+Trying to run 32-bit computation
+numeric diff=2147483647 lt=0 gt=1
+numeric diff=-2147483647 lt=1 gt=0
+numeric diff=0 lt=0 gt=0
+numeric diff=537264200 lt=0 gt=1
+numeric diff=-537264200 lt=1 gt=0
+numeric diff=537526472 lt=0 gt=1
+numeric diff=-537526472 lt=1 gt=0
+ring=32 input=31 difference=32
+d=128 score=268632100 difference=537264200
+d=384 score=268763236 difference=537526472

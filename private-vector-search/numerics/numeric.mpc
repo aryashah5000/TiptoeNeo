@@ -1,0 +1,7 @@
+# Public synthetic fixture only. Pairs and expected values are in verify.py.
+print("input_bits=%s" % program.bit_length)
+for _ in range(7):
+    a = sint.get_input_from(0)
+    b = sint.get_input_from(1)
+    print_ln('numeric diff=%s lt=%s gt=%s', (a - b).reveal(),
+             (a < b).reveal(), (a > b).reveal())
