@@ -3,13 +3,13 @@ type: evidence
 stage: M1
 issues: [8, 9, 10]
 date: 2026-12-29
-revision: d52511725b4e06d240452346eef5ebebe1658f09
+revision: f0c826757d9c6db5f33feda99f0ee0fce9ad7268
 ---
-# M1 · Exact retrieval oracle and offline snapshots
+# M1 · Exact retrieval, offline snapshots and single-partition coverage
 
 ## Scope and revision
 
-Codex worked on [issue 8](https://github.com/aryashah5000/TiptoeNeo/issues/8) under the [M1 grant](../authorization.md) after the [M0 pass](../../../01_review/M0_architecture/output/check.md). The replay used the [Python implementation](../../../../private-vector-search/retrieval/README.md) at the revision above.
+Codex worked on [issue 8](https://github.com/aryashah5000/TiptoeNeo/issues/8) under the [M1 grant](../authorization.md) after the [M0 pass](../../../01_review/M0_architecture/output/check.md). The replay used the [Python implementation](../../../../private-vector-search/retrieval/README.md) at revision `d52511725b4e06d240452346eef5ebebe1658f09`.
 
 ## Findings
 
@@ -23,7 +23,7 @@ See the [experiment record](../../../experiments/m1-exact-smoke/CONTEXT.md) for 
 
 ## Versioned METIS snapshots
 
-Codex implemented [issue 9](https://github.com/aryashah5000/TiptoeNeo/issues/9) under the [continued grant](../authorization.md#issue-9) at base `a30a5477c1f49e14f4d17f68aa6dbb619706ba2a` plus the accompanying [offline builder](../../../../private-vector-search/retrieval/build_snapshot.py). The revision in the header identifies the earlier oracle replay.
+Codex implemented [issue 9](https://github.com/aryashah5000/TiptoeNeo/issues/9) under the [continued grant](../authorization.md#issue-9) at base `a30a5477c1f49e14f4d17f68aa6dbb619706ba2a` plus the accompanying [offline builder](../../../../private-vector-search/retrieval/build_snapshot.py).
 
 - **EXPERIMENTALLY_VERIFIED** · The [snapshot experiment](../../../experiments/m1-metis-snapshot/CONTEXT.md) rebuilt the full layout four times. Each of the million dense unsigned IDs occupies exactly one valid slot. The 1,000 partitions hold 969 to 1,030 real items each, with 30,000 padded slots total. All layout digests agreed.
 - **EXPERIMENTALLY_VERIFIED** · The [publication checks](../../../../private-vector-search/retrieval/test_snapshot.py) reject low occupancy, duplicate IDs, replica changes and invalid bindings. Only public dimensions, numerical and schema fields, the independent layout version and an absent router marker reach the offline client file. Private counts and digests remain server-side.

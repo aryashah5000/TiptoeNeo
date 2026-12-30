@@ -131,6 +131,6 @@ differences. It prints differing positions and the count of prefix set
 disagreements at each requested k. Inspect these before reusing results.
 
 For later router comparisons, preserve the completed directory under
-`private-vector-search/retrieval/local-results/m1-ceiling-final/`.
+`~/Library/Application Support/TiptoeNeo/m1-ceiling-final/`.
 This local copy is excluded from Git. Recreate it with the command above
 and a fresh destination if the private artifacts are unavailable.
