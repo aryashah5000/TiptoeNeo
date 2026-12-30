@@ -1,15 +1,15 @@
 ---
 type: evidence
 stage: M2
-issues: [14, 15]
+issues: [14, 15, 16]
 date: 2026-12-29
-revision: a30a5477c1f49e14f4d17f68aa6dbb619706ba2a
+revision: f0c826757d9c6db5f33feda99f0ee0fce9ad7268
 ---
 # M2 · CPU dependency checks
 
 ## Scope and revision
 
-[Issue 14](https://github.com/aryashah5000/TiptoeNeo/issues/14) under the [owner grant](../authorization.md) follows the [M0 review](../../../01_review/M0_architecture/output/review.md) and [pass](../../../01_review/M0_architecture/output/check.md). The [build scripts](../../../../private-vector-search/builds/verify.sh) implement the [R4 checks](../../../01_review/M0_architecture/04_dependency-feasibility/output/compatibility.md#platform-build-paths). [Issue 15](https://github.com/aryashah5000/TiptoeNeo/issues/15) extends this record at the revision above with the accompanying [C++ harness](../../../../private-vector-search/scalar/scalar_test.cc). No original Tiptoe source changed.
+[Issue 14](https://github.com/aryashah5000/TiptoeNeo/issues/14) under the [owner grant](../authorization.md) follows the [M0 review](../../../01_review/M0_architecture/output/review.md) and [pass](../../../01_review/M0_architecture/output/check.md). The [build scripts](../../../../private-vector-search/builds/verify.sh) implement the [R4 checks](../../../01_review/M0_architecture/04_dependency-feasibility/output/compatibility.md#platform-build-paths). [Issue 15](https://github.com/aryashah5000/TiptoeNeo/issues/15) extends this record at `a30a5477c1f49e14f4d17f68aa6dbb619706ba2a` with the accompanying [C++ harness](../../../../private-vector-search/scalar/scalar_test.cc). [Issue 16](https://github.com/aryashah5000/TiptoeNeo/issues/16) uses the header revision plus the local [numerical checks](../../../../private-vector-search/numerics/numerics.h). No original Tiptoe source changed.
 
 ## Findings
 
@@ -43,7 +43,26 @@ Observed serialized bytes per DpfKey, after 64 independent generations per targe
 
 **Size finding for [issue 26](https://github.com/aryashah5000/TiptoeNeo/issues/26).** Each party observed variable lengths even with the target and weight held fixed in every tested group. A raw protobuf cannot supply the [fixed public envelope](../../../../docs/adr/0002-compact-snapshots.md#serving-layout-and-precision-experiments) on its own. Sample maxima do not establish safe bounds. The measurements do not show whether an observer can infer the payload.
 
+### Numerical configurations
+
+**MATHEMATICALLY_VERIFIED for issue 16.** For either [configuration](../../../../docs/adr/0004-arithmetic-and-identifiers.md), let F be the common coordinate scale and d the dimension. Rounding F times a unit vector to nearest even introduces at most 1/2 per coordinate, so the encoded Euclidean norm is at most R = F + ceil(√d / 2). Cauchy–Schwarz applied to the absolute products bounds their sum, every signed partial sum and the final dot product by R². A difference of two scores is bounded by 2R². A padded row must have only zeros and its score is zero. The validity mask remains necessary for ranking.
+
+| Config | d | Signed storage | Coordinate range | Product magnitude ≤ F² | Accumulator magnitude ≤ R² | Difference magnitude ≤ 2R² |
+|---|---:|---|---:|---:|---:|---:|
+| A | 128 | int32 | ±65,536 | 4,294,967,296 | 4,295,753,764 | 8,591,507,528 |
+| A | 384 | int32 | ±65,536 | 4,294,967,296 | 4,296,278,116 | 8,592,556,232 |
+| B | 128 | int16 | ±16,384 | 268,435,456 | 268,632,100 | 537,264,200 |
+| B | 384 | int16 | ±16,384 | 268,435,456 | 268,763,236 | 537,526,472 |
+
+The C++ check accepts normalized coordinates in [−1, 1], tolerates 10⁻⁶ error in squared norm for float32 inputs and independently enforces the exact encoded norm bound before computing a product. The largest possible squared-norm validation sum before rejection is 384 × 2³², within uint64. The synthetic oracle uses signed int64 accumulation, also safe at this dimension. The tested score path converts each signed code to the designated unsigned word before multiplication and accumulation. These bounds apply to the reconstructed score. Individual secret shares can take any ring value.
+
+**SOURCE_VERIFIED.** At the #14 pin the [compiler](https://github.com/data61/MP-SPDZ/blob/e2974ea0ee2d3589b439e24dfbc89ac4041142aa/Compiler/program.py#L348-L355) sets input precision to ring width minus one. [Secret comparison](https://github.com/data61/MP-SPDZ/blob/e2974ea0ee2d3589b439e24dfbc89ac4041142aa/Compiler/types.py#L2900-L2908) subtracts and tests the sign with one more bit.
+
+**EXPERIMENTALLY_VERIFIED.** On both ARM64 platforms, compiled input and scheduled LTZ widths were 63 and 64 for A, 31 and 32 for B. Both parties dispatched the matching ring. All A scores have magnitude below 2⁶² and differences below 2⁶³. B satisfies the corresponding 2³⁰ and 2³¹ limits. [The synthetic checks](../../../experiments/m2-numerical-configurations/CONTEXT.md) passed all signed orderings, random integer comparisons, endpoint and half-step cases. The uint32 decoder preserves 0, 1, 0x7fffffff, 0x80000000 and 0xffffffff without signed comparison. Wider residues exceeding uint32 are rejected. Other dimensions and unsafe widths are blocked before scoring.
+
 ## Reproduction
+
+The [numerical experiment](../../../experiments/m2-numerical-configurations/CONTEXT.md#process) gives the C++ and MP-SPDZ commands and integer oracles.
 
 The [scalar experiment](../../../experiments/m2-scalar-pairs/CONTEXT.md) records the independent harness commands, inputs and exit statuses on both platforms.
 
@@ -51,4 +70,4 @@ See the [commands and observations](../../../experiments/m2-build-smoke/CONTEXT.
 
 ## Limitations and next decision
 
-[C1](../../../../docs/research-claims.md) remains UNVERIFIED. C = 1 remains disabled and unverified. The [numerical configuration checks](https://github.com/aryashah5000/TiptoeNeo/issues/16) remain pending. The synthetic program opens test results and supplies no evidence about service privacy or B1 interoperability. See the [verdict](check.md) before advancing.
+[C1](../../../../docs/research-claims.md) remains UNVERIFIED. C = 1 remains disabled and unverified. Only A and B at d = 128 and 384 were checked. The synthetic program opens test results and supplies no evidence about service privacy or B1 interoperability. See the [verdict](check.md) before advancing.

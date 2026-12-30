@@ -94,3 +94,43 @@ replicas and comparing slot order. Keep `server.json`, both replicas and
 the #8 files private. The public layout version is the snapshot identity
 for this offline test. The router is absent. This exercise does not
 authenticate metadata, implement live updates or authorize serving.
+
+## Single-partition ceiling on validation queries
+
+Use the pinned #8 corpus, model and query files and #9 snapshot offline-2.
+Download the [MS MARCO training judgments](https://microsoft.github.io/msmarco/Datasets.html)
+under the same research-only terms as the passages. The runner checks their
+SHA-256 along with the manifest, source queries, embeddings and both replicas.
+From the repository root in the retrieval environment, use a fresh output path.
+
+```sh
+curl -fSL https://msmarco-gkbqakfehxgtezgg.b01.azurefd.net/msmarcoranking/qrels.train.tsv -o /private/tmp/m1-data/qrels.train.tsv
+python private-vector-search/retrieval/ceiling.py /private/tmp/m1-data /private/tmp/m1-model /private/tmp/m1-snapshot-2 /private/tmp/m1-ceiling-final
+```
+
+Use the first 1,000 validation queries. Take the NumPy global top 100 and use its
+prefixes at k = 1, 5, 10, 20, 50 and 100. Count each prefix's dense IDs
+by partition and divide the largest count by k. The lowest partition
+index wins a tie. Search that partition using the original normalized
+float32 vectors with smaller dense IDs first on ties. The runner checks
+that local recall attains the predicted maximum before recording a row.
+
+Keep the output directory private. For router comparisons, join
+`queries-<C>.csv` on query ID, C and k. Each row gives the oracle partition,
+coverage, whether the original query had a positive judgment, whether the
+sample retained one, and the local ranking's hit, reciprocal rank and binary
+NDCG. The selected partition can change with k. Reuse `groups-<C>.npy` as
+the dense ID to partition map. Rows of `queries.npy` (raw embeddings) and
+`rankings.npy` (global dense IDs) follow `query_ids.npy`. See
+[the experiment record](../../research/experiments/m1-ceiling/CONTEXT.md)
+for denominators and confidence intervals. No held-out split enters this run.
+
+Unlike #8's strict order check, this runner retains both the NumPy order
+and the FAISS FlatIP order (`faiss.npy`) to diagnose floating-point
+differences. It prints differing positions and the count of prefix set
+disagreements at each requested k. Inspect these before reusing results.
+
+For later router comparisons, preserve the completed directory under
+`~/Library/Application Support/TiptoeNeo/m1-ceiling-final/`.
+This local copy is excluded from Git. Recreate it with the command above
+and a fresh destination if the private artifacts are unavailable.

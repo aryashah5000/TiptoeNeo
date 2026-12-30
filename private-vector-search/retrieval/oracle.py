@@ -29,22 +29,34 @@ def flat_top(index, query, k):
         count = min(count * 2, index.ntotal)
 
 
-def cross_check(items, queries, dimension=DIMENSION, k=10):
-    if type(k) is not int or not 1 <= k <= min(100, len(items)) or len(items) > 2**32:
-        raise ValueError("invalid k or corpus size")
-    queries = normalize(queries, dimension)
+def normalized_items(items, dimension):
     vectors = np.empty((len(items), dimension), dtype=np.float32)
     for start in range(0, len(items), 8192):
         vectors[start:start + 8192] = normalize(items[start:start + 8192], dimension)
+    return vectors
+
+
+def ranking_pairs(vectors, queries, k):
+    """Compare the same normalized inputs without discarding either order."""
+    dimension = vectors.shape[1]
     index = faiss.IndexFlatIP(dimension)
     index.add(vectors)
-    results = []
-    for i, query in enumerate(queries):
+    for query in queries:
         scores = np.einsum("ij,j->i", vectors, query)
         cutoff = np.partition(scores, -k)[-k]
         ids = np.flatnonzero(scores >= cutoff)
         ordered = ids[np.argsort(-scores[ids], kind="stable")[:k]]
         flat = flat_top(index, query, k)
+        yield ordered, flat
+
+
+def cross_check(items, queries, dimension=DIMENSION, k=10):
+    if type(k) is not int or not 1 <= k <= min(100, len(items)) or len(items) > 2**32:
+        raise ValueError("invalid k or corpus size")
+    queries = normalize(queries, dimension)
+    vectors = normalized_items(items, dimension)
+    results = []
+    for i, (ordered, flat) in enumerate(ranking_pairs(vectors, queries, k)):
         if not np.array_equal(ordered, flat):
             raise ValueError(f"query {i}: NumPy {ordered} differs from FAISS {flat}")
         results.append(ordered)
